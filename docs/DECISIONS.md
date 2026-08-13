@@ -140,3 +140,34 @@ Newest at the bottom.
   **Phase gate:** Phase 0 remains open. Of its seven stop-and-assess questions,
   reasoning-token readability is confirmed; the other six are unresolved or
   incomplete. Do not begin Phase 1.
+
+- **2026-08-13** — **Block 0.4 complete — the v0 generated task contract is in
+  place.** The suite now emits one seeded, JSON-serializable task for each MVP
+  category in canonical order: coding, extraction, and reasoning.
+
+  **Locked implementation decisions:**
+  - `task_suite_version = "v0"`; `generator_version = "0.1.0"`.
+  - Every task carries a content-derived stable identifier, published seed,
+    template identity, prompt, private ground truth, and explicit offline-only
+    metadata.
+  - Coding v0 uses a bounded inventory-transformation grammar with randomized
+    field names, values, ordering, thresholds, and edge cases. It emits a trusted
+    reference solution and structured unit-test cases.
+  - Extraction v0 uses synthetic purchase-order documents with planted fields and
+    exact JSON ground truth.
+  - Reasoning v0 rotates among arithmetic-chain, scheduling, and
+    constraint-satisfaction templates with generator-computed answers.
+  - Extraction and reasoning grading are strict, deterministic Python. Malformed
+    output is `fail_extract`; a valid but incorrect answer is `fail_tests`.
+  - Block 0.4 executes only generator-owned reference code to prove its emitted
+    coding tests. It does **not** execute model-produced code. The hardened sandbox
+    remains a Block 0.8 deliverable.
+
+  **Evidence:** 13 standard-library acceptance tests pass. They verify identical
+  bytes for identical seeds, different identities across seeds, all three category
+  contracts, coding references against emitted tests across 20 seeds, narrow
+  reference-size variance, bounded offline-only prompts across 30 seeds, task
+  admission, and deterministic grader outcomes.
+
+  **Next:** finish Block 0.5 by applying the generated tasks and graders to the
+  three-model probe and automating both A10 accounting checks.

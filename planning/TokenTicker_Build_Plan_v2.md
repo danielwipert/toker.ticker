@@ -1,7 +1,7 @@
 # TokenTicker Build Plan
 
 **Companion to:** `TokenTicker_Product_Spec_v4` **+ `TokenTicker_Spec_Amendment_v4_2`**
-**Status:** Phase 0 — validation in progress; next substantive block is 0.4
+**Status:** Phase 0 — validation in progress; next substantive work is completing 0.5
 **Last updated:** 2026-08-13
 **Supersedes:** Build Plan v1 (which tracked spec v4 + the v4.1 §6.3 amendment only, and predates v4.2)
 
@@ -61,7 +61,7 @@ not on commit titles alone.
 | 0.1 | **Complete** | Repository scaffold, package layout, requirements, secret template, decision log, and import smoke test are committed. |
 | 0.2 | **Complete** | Real OpenRouter model and endpoint snapshots are committed; field paths and pinned identifiers are documented. |
 | 0.3 | **Partial** | Source policy is recorded. LMArena access, the required AA API tier/cost, and source cadence notes remain open. |
-| 0.4 | **Not started** | `generator/` and `grading/` contain package scaffolds only. |
+| 0.4 | **Complete** | Seeded generators, canonical task instances, emitted coding tests, initial deterministic graders, and acceptance tests are committed on the Block 0.4 branch. |
 | 0.5 | **Partial** | Three-model probe proved native reasoning tokens are readable. Automated A10 checks and deterministic grading remain. |
 | 0.6 | **Not started** | No 25–50 model Phase 0 measurement spreadsheet exists. |
 | 0.7 | **Not started** | No tuned thresholds, label review, or `config.yaml`. |
@@ -158,7 +158,7 @@ the block is not.
 
 **MVP categories are three, not five** (A7): **coding, extraction, reasoning.** Summarization (needs a judge panel) and long-context Q&A (100K-token cost driver) are deferred.
 
-- [ ] Write `generator/` — a seeded generator emitting, per category:
+- [x] Write `generator/` — a seeded generator emitting, per category:
 
   | Category | Generator emits | Ground truth from |
   | --- | --- | --- |
@@ -166,15 +166,21 @@ the block is not.
   | Extraction | Synthetic structured documents with planted field values | Generation parameters |
   | Reasoning | Multi-step problems with computed answers (constraint satisfaction, scheduling, arithmetic chains) | Solved by the generator |
 
-- [ ] Enforce the **task admission rule**: a task that cannot be graded deterministically does not enter a deterministic category. Verifiability is a constraint on authoring, not discovered afterward.
-- [ ] Hold instance **difficulty and token size approximately constant** across seeds via parameter bounds — randomize content, not scale (a 20-line vs. 200-line solution contaminates the variance measurement)
-- [ ] Make it **seeded and byte-for-byte reproducible**: same seed → same instances
-- [ ] Set `task_suite_version: v0` and record the generator version alongside it
-- [ ] Confirm every generated prompt is answerable without tools or web access
+- [x] Enforce the **task admission rule**: a task that cannot be graded deterministically does not enter a deterministic category. Verifiability is a constraint on authoring, not discovered afterward.
+- [x] Hold instance **difficulty and token size approximately constant** across seeds via parameter bounds — randomize content, not scale (a 20-line vs. 200-line solution contaminates the variance measurement)
+- [x] Make it **seeded and byte-for-byte reproducible**: same seed → same instances
+- [x] Set `task_suite_version: v0` and record the generator version alongside it
+- [x] Confirm every generated prompt is answerable without tools or web access
 
 > **No LLM in the MVP grading path** (A6). With summarization deferred, all three MVP graders are deterministic — unit-test exit code, exact match, verifiable final answer. Every published number is measured or computed by Python. The grader that *executes* model code is built and hardened in the calibration study (Block 0.8 → promoted in Block 1.4b); this block only needs the generator plus the non-executing graders (extraction exact-match, reasoning answer-match) to start.
 
 **Done when:** running the generator twice with one seed produces identical instances across all three categories; the reference solution for each coding instance passes its own emitted unit tests; and five different seeds produce instances whose reference solutions fall in a narrow line-count band.
+
+**Completed 2026-08-13.** Thirteen standard-library acceptance tests cover
+byte-for-byte reproducibility, category/version contracts, coding-reference
+self-tests, size bounds, offline-only admission, and deterministic extraction and
+reasoning grading. The coding grader that executes untrusted model output remains
+correctly deferred to Block 0.8.
 
 ---
 

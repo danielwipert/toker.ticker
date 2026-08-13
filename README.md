@@ -38,10 +38,12 @@ pytest
 
 **Phase 0 — validation in progress.**
 
-- Complete: Block 0.1 (scaffolding) and Block 0.2 (OpenRouter feed inspection)
+- Complete: Blocks 0.1 (scaffolding), 0.2 (OpenRouter feed inspection), and 0.4
+  (seeded task generation and initial deterministic graders)
 - Partial: Block 0.3 (capability policy chosen; access and procurement details remain)
 - Partial: Block 0.5 (reasoning-token measurement proven; automated accounting checks and grading remain)
-- Next: Block 0.4 (seeded task generator and deterministic graders)
+- Next: finish Block 0.5 by automating the A10 accounting checks and grading the
+  original three-model probe with generated tasks
 
 Phase 1 must not begin until the Phase 0 stop-and-assess gate passes. See
 `planning/TokenTicker_Build_Plan_v2.md` for the evidence-backed block status.
