@@ -191,10 +191,10 @@ The riskiest technical assumption in the whole spec is that you can read real to
 - [x] Write `battery/run_one.py` — takes a model id and a prompt, calls OpenRouter chat completions, and returns the response plus the generation id
 - [x] Extend it: after the call, fetch the generation record by id and print prompt tokens, completion tokens, reasoning tokens, and total cost
 - [x] Add a short wait/retry before fetching the generation record (it may not be immediately available)
-- [ ] **Token accounting checks (A10)** ⟳ *v4.2 · A10*:
+- [x] **Token accounting checks (A10)** ⟳ *v4.2 · A10*:
   - [x] Take token counts from the **provider-reported usage** in the API response — never a local tokenizer for the count
-  - [ ] Recompute cost as `tokens × published price`; **never** trust or display a provider-supplied cost field
-  - [ ] Bound check: reported output tokens must not fall below a local tokenizer count of the visible text — a violation **flags the row**, it does not silently pass
+  - [x] Recompute cost as `tokens × published price`; **never** trust or display a provider-supplied cost field
+  - [x] Bound check: reported output tokens must not fall below a local tokenizer count of the visible text — a violation **flags the row**, it does not silently pass
 - [x] Run it against three models: one free, one cheap open-weight, one reasoning model
 - [x] Confirm the reasoning model reports a non-zero reasoning-token count
 - [ ] **Grade each response** with the Block 0.4 deterministic grader and record pass/fail ⟳ *v4.2 · A6*
@@ -203,6 +203,16 @@ The riskiest technical assumption in the whole spec is that you can read real to
 **Done when:** you have real measured token counts, recomputed costs, **and a pass/fail** for 3 models on 1 task, and the reasoning model's reasoning tokens are visibly non-zero.
 
 > **If reasoning tokens come back empty or null:** stop and assess. That field is the justification for the whole hero metric. Log what you found in `DECISIONS.md` before proceeding — it may change what `$/task` can honestly claim.
+
+**Implementation complete 2026-08-13; live acceptance pending.** The probe now
+uses one seeded v0 reasoning task for all three models, fetches current published
+prices before inference, prefers provider-native generation counts with inline
+usage as a fallback, independently recomputes cost, flags token-bound violations,
+and records the deterministic grade in structured JSON. Ten Block 0.5 tests cover
+the recorded July cost exactly, reasoning-token non-additivity, cache pricing,
+both provider-usage paths, cost-field exclusion, accounting flags, and pass/fail
+grading. The current workspace has no OpenRouter credential, so the new
+three-model results have not been fabricated or marked complete.
 
 ---
 

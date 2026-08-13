@@ -41,9 +41,10 @@ pytest
 - Complete: Blocks 0.1 (scaffolding), 0.2 (OpenRouter feed inspection), and 0.4
   (seeded task generation and initial deterministic graders)
 - Partial: Block 0.3 (capability policy chosen; access and procurement details remain)
-- Partial: Block 0.5 (reasoning-token measurement proven; automated accounting checks and grading remain)
-- Next: finish Block 0.5 by automating the A10 accounting checks and grading the
-  original three-model probe with generated tasks
+- Partial: Block 0.5 (probe automation, owned accounting, bound checks, and
+  deterministic grading are implemented; the live generated-task rerun remains)
+- Next: execute `python -m battery.run_one --three-models --out probe.json` in an
+  OpenRouter-enabled environment, record the three graded results, then begin Block 0.6
 
 Phase 1 must not begin until the Phase 0 stop-and-assess gate passes. See
 `planning/TokenTicker_Build_Plan_v2.md` for the evidence-backed block status.
