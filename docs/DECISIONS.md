@@ -114,3 +114,29 @@ Newest at the bottom.
   **Residual to confirm (procurement, not design):** display rights ≠ free API
   access. Confirm which AA API tier/subscription is needed to pull the index and its
   cost, before Block 1.5 wires the ingestion. Logged as an open item.
+
+- **2026-08-13** — **Project-status reconciliation.** Status is now determined by
+  committed evidence and each block's full **Done when** criterion, not by commit
+  titles alone.
+
+  - **Block 0.1 is complete.** The scaffold, package layout, requirements, secret
+    template, decision log, and import smoke test are committed in
+    `danielwipert/toker.ticker`.
+  - **Block 0.2 is complete.** Real OpenRouter model and endpoint snapshots are on
+    disk, and the required field paths and pinned identifiers are documented above.
+  - **Block 0.3 is partial.** The capability-source policy is decided, but the
+    LMArena access path, required AA API tier/cost, and source refresh-cadence notes
+    remain open. The 2026-07-22 entry's sourcing decision stands; its claim that the
+    whole block was closed is superseded by this status correction.
+  - **Block 0.5 is partial.** The three-model probe conclusively established that
+    provider-native reasoning tokens are readable. The findings above remain valid.
+    However, `battery/run_one.py` does not yet automate independent cost
+    recomputation, the visible-output token lower-bound check, or deterministic
+    grading. The 2026-07-22 entry's technical conclusion stands; its claim that the
+    whole block was done is superseded by this status correction.
+  - **Blocks 0.4, 0.6, 0.7, and 0.8 have not started.** Block 0.4 is the next
+    substantive build.
+
+  **Phase gate:** Phase 0 remains open. Of its seven stop-and-assess questions,
+  reasoning-token readability is confirmed; the other six are unresolved or
+  incomplete. Do not begin Phase 1.
