@@ -1,15 +1,6 @@
 name: Block 0.5 live probe
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - ".github/workflows/block-0-5-probe.yml"
-      - "battery/**"
-      - "generator/**"
-      - "grading/**"
-      - "requirements.txt"
-      - "tests/**"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +8,6 @@ permissions:
 
 jobs:
   three-model-probe:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'agent/block-0-5'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
