@@ -57,6 +57,40 @@ class GeneratorAcceptanceTests(unittest.TestCase):
                 ground_truth={},
             )
 
+    def test_admission_rejects_wrong_reasoning_contract(self):
+        with self.assertRaisesRegex(ValueError, "expected answer"):
+            make_task(
+                category="reasoning",
+                template_id="invalid",
+                seed=1,
+                prompt="Self-contained task. Do not use tools, files, or network access.",
+                ground_truth={"wrong_key": "still nonempty"},
+            )
+
+    def test_admission_rejects_wrong_extraction_contract(self):
+        with self.assertRaisesRegex(ValueError, "expected mapping"):
+            make_task(
+                category="extraction",
+                template_id="invalid",
+                seed=1,
+                prompt="Self-contained task. Do not use tools, files, or network access.",
+                ground_truth={"expected": 42},
+            )
+
+    def test_admission_rejects_wrong_coding_contract(self):
+        with self.assertRaisesRegex(ValueError, "unit_tests"):
+            make_task(
+                category="coding",
+                template_id="invalid",
+                seed=1,
+                prompt="Self-contained task. Do not use tools, files, or network access.",
+                ground_truth={
+                    "function_name": "solve",
+                    "reference_solution": "def solve(): return 1",
+                    "unit_tests": [],
+                },
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

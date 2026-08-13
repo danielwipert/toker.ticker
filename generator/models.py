@@ -33,6 +33,7 @@ class TaskInstance:
             raise ValueError("task prompt cannot be empty")
         if not self.ground_truth:
             raise ValueError("deterministic tasks require ground truth")
+        self._validate_ground_truth_contract()
         if self.metadata.get("requires_web") is not False:
             raise ValueError("v0 tasks must explicitly require no web access")
         if self.metadata.get("requires_tools") is not False:
@@ -41,6 +42,23 @@ class TaskInstance:
             json.dumps(self.to_dict(), sort_keys=True, ensure_ascii=False)
         except (TypeError, ValueError) as exc:
             raise ValueError("task instances must be JSON serializable") from exc
+
+    def _validate_ground_truth_contract(self) -> None:
+        truth = self.ground_truth
+        if self.category == "coding":
+            if not isinstance(truth.get("function_name"), str) or not truth["function_name"].strip():
+                raise ValueError("coding ground truth requires a nonempty function_name")
+            if not isinstance(truth.get("reference_solution"), str) or not truth["reference_solution"].strip():
+                raise ValueError("coding ground truth requires a nonempty reference_solution")
+            tests = truth.get("unit_tests")
+            if not isinstance(tests, list) or not tests:
+                raise ValueError("coding ground truth requires nonempty unit_tests")
+        elif self.category == "extraction":
+            expected = truth.get("expected")
+            if not isinstance(expected, Mapping) or not expected:
+                raise ValueError("extraction ground truth requires a nonempty expected mapping")
+        elif self.category == "reasoning" and "expected" not in truth:
+            raise ValueError("reasoning ground truth requires an expected answer")
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

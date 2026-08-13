@@ -24,6 +24,11 @@ class DeterministicGraderTests(unittest.TestCase):
         result = grade_extraction("not json", {"answer": 1})
         self.assertEqual(result.outcome, "fail_extract")
 
+    def test_extraction_integer_does_not_accept_float(self):
+        expected = {"total_cents": 12500}
+        result = grade_extraction('{"total_cents": 12500.0}', expected)
+        self.assertEqual(result.outcome, "fail_tests")
+
     def test_reasoning_computed_answer_passes_for_every_template(self):
         seen_templates = set()
         for seed in range(100):
@@ -44,6 +49,14 @@ class DeterministicGraderTests(unittest.TestCase):
     def test_reasoning_wrong_answer_fails(self):
         result = grade_reasoning('{"answer": 11}', 10)
         self.assertEqual(result.outcome, "fail_tests")
+
+    def test_reasoning_integer_does_not_accept_float_or_boolean(self):
+        self.assertEqual(grade_reasoning('{"answer": 1.0}', 1).outcome, "fail_tests")
+        self.assertEqual(grade_reasoning('{"answer": true}', 1).outcome, "fail_tests")
+
+    def test_nonstandard_json_constants_are_rejected(self):
+        result = grade_reasoning('{"answer": NaN}', 1)
+        self.assertEqual(result.outcome, "fail_extract")
 
 
 if __name__ == "__main__":
