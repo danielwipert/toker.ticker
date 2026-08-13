@@ -171,3 +171,62 @@ Newest at the bottom.
 
   **Next:** finish Block 0.5 by applying the generated tasks and graders to the
   three-model probe and automating both A10 accounting checks.
+
+- **2026-08-13** — **Block 0.5 automation implemented; live acceptance remains.**
+  `battery/run_one.py` now runs a single seeded v0 reasoning instance across the
+  original three-model roster and emits one structured JSON record per model.
+
+  **Locked implementation decisions:**
+  - Current published OpenRouter prices are fetched before inference and parsed as
+    `Decimal`; provider-returned `cost` and `total_cost` fields never enter the
+    result contract. The July table above preserves the original provider value
+    only as historical probe evidence; it is not a production output contract.
+  - Cost is recomputed from provider-native prompt and completion counts. Native
+    reasoning remains diagnostic metadata because it is a subset of completion,
+    not an additional charge.
+  - Cached prompt tokens use `pricing.input_cache_read`; a cached count without a
+    published cache-read price fails closed.
+  - The local `o200k_base` tokenizer is used only as a visible-output lower-bound
+    check. Provider-native counts remain the billable source of truth; a bound
+    violation flags the record.
+  - The generated response is graded immediately by the Block 0.4 deterministic
+    reasoning grader. The answer, accounting status, flags, and pass/fail are
+    serialized together with the task and generation identifiers.
+  - Inline response usage is the fallback when the delayed generation record lacks
+    native counts. The current API no longer requires the old `usage.include`
+    request option, so the probe omits it.
+
+  **Evidence:** 29 standard-library tests pass in total. Ten are specific to Block
+  0.5, including an exact replay of the recorded Poolside arithmetic:
+  `(77 × $0.00000006) + (1178 × $0.00000012) = $0.00014598`, with 949 reasoning
+  tokens deliberately not added again.
+
+  **Open acceptance item:** this workspace has no `OPENROUTER_API_KEY`, so no new
+  paid or free model calls were attempted. Run
+  `python -m battery.run_one --three-models --out probe.json` in an
+  OpenRouter-enabled environment, review all accounting flags and grades, then
+  append the three measured rows here. Until that evidence exists, Block 0.5
+  remains partial and Phase 0 remains open.
+
+- **2026-08-13** — **Block 0.5 complete — live acceptance passed.** GitHub
+  Actions run `31741441840` executed generated reasoning task
+  `reasoning-fca7c12de9722713` (seed 5001, expected answer 127) against the
+  original three-model roster.
+
+  | Requested model | Prompt | Completion | Reasoning | Recomputed cost | Accounting | Grade |
+  | --- | ---: | ---: | ---: | ---: | --- | --- |
+  | `nvidia/nemotron-3-super-120b-a12b:free` | 96 | 76 | 36 | $0 | pass, no flags | pass |
+  | `poolside/laguna-xs-2.1` | 94 | 398 | 389 | $0.00005340 | pass, no flags | pass |
+  | `qwen/qwen3-coder-30b-a3b-instruct` | 86 | 11 | 0 | $0.00000910 | pass, no flags | pass |
+
+  The two reasoning-capable models returned nonzero native reasoning counts; the
+  non-reasoning model returned zero. All visible-output lower bounds passed. All
+  three models returned the exact computed answer, despite harmless JSON
+  whitespace differences. The structured evidence is preserved at
+  `data/probes/block_0_5_2026-08-13.json` rather than relying on the expiring
+  workflow artifact.
+
+  **Conclusion:** the full Block 0.5 **Done when** criterion is met. Provider-native
+  reasoning consumption is measurable, independently priced, bound-checked, and
+  deterministically gradable across the three-model probe. Phase 0 remains open
+  for Blocks 0.3, 0.6, 0.7, and 0.8.
