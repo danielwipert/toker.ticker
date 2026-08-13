@@ -114,3 +114,60 @@ Newest at the bottom.
   **Residual to confirm (procurement, not design):** display rights ≠ free API
   access. Confirm which AA API tier/subscription is needed to pull the index and its
   cost, before Block 1.5 wires the ingestion. Logged as an open item.
+
+- **2026-08-13** — **Project-status reconciliation.** Status is now determined by
+  committed evidence and each block's full **Done when** criterion, not by commit
+  titles alone.
+
+  - **Block 0.1 is complete.** The scaffold, package layout, requirements, secret
+    template, decision log, and import smoke test are committed in
+    `danielwipert/toker.ticker`.
+  - **Block 0.2 is complete.** Real OpenRouter model and endpoint snapshots are on
+    disk, and the required field paths and pinned identifiers are documented above.
+  - **Block 0.3 is partial.** The capability-source policy is decided, but the
+    LMArena access path, required AA API tier/cost, and source refresh-cadence notes
+    remain open. The 2026-07-22 entry's sourcing decision stands; its claim that the
+    whole block was closed is superseded by this status correction.
+  - **Block 0.5 is partial.** The three-model probe conclusively established that
+    provider-native reasoning tokens are readable. The findings above remain valid.
+    However, `battery/run_one.py` does not yet automate independent cost
+    recomputation, the visible-output token lower-bound check, or deterministic
+    grading. The 2026-07-22 entry's technical conclusion stands; its claim that the
+    whole block was done is superseded by this status correction.
+  - **Blocks 0.4, 0.6, 0.7, and 0.8 have not started.** Block 0.4 is the next
+    substantive build.
+
+  **Phase gate:** Phase 0 remains open. Of its seven stop-and-assess questions,
+  reasoning-token readability is confirmed; the other six are unresolved or
+  incomplete. Do not begin Phase 1.
+
+- **2026-08-13** — **Block 0.4 complete — the v0 generated task contract is in
+  place.** The suite now emits one seeded, JSON-serializable task for each MVP
+  category in canonical order: coding, extraction, and reasoning.
+
+  **Locked implementation decisions:**
+  - `task_suite_version = "v0"`; `generator_version = "0.1.0"`.
+  - Every task carries a content-derived stable identifier, published seed,
+    template identity, prompt, private ground truth, and explicit offline-only
+    metadata.
+  - Coding v0 uses a bounded inventory-transformation grammar with randomized
+    field names, values, ordering, thresholds, and edge cases. It emits a trusted
+    reference solution and structured unit-test cases.
+  - Extraction v0 uses synthetic purchase-order documents with planted fields and
+    exact JSON ground truth.
+  - Reasoning v0 rotates among arithmetic-chain, scheduling, and
+    constraint-satisfaction templates with generator-computed answers.
+  - Extraction and reasoning grading are strict, deterministic Python. Malformed
+    output is `fail_extract`; a valid but incorrect answer is `fail_tests`.
+  - Block 0.4 executes only generator-owned reference code to prove its emitted
+    coding tests. It does **not** execute model-produced code. The hardened sandbox
+    remains a Block 0.8 deliverable.
+
+  **Evidence:** 13 standard-library acceptance tests pass. They verify identical
+  bytes for identical seeds, different identities across seeds, all three category
+  contracts, coding references against emitted tests across 20 seeds, narrow
+  reference-size variance, bounded offline-only prompts across 30 seeds, task
+  admission, and deterministic grader outcomes.
+
+  **Next:** finish Block 0.5 by applying the generated tasks and graders to the
+  three-model probe and automating both A10 accounting checks.

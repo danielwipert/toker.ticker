@@ -1,8 +1,8 @@
 # TokenTicker Build Plan
 
 **Companion to:** `TokenTicker_Product_Spec_v4` **+ `TokenTicker_Spec_Amendment_v4_2`**
-**Status:** Phase 0 — not started
-**Last updated:** 2026-07-22
+**Status:** Phase 0 — validation in progress; next substantive work is completing 0.5
+**Last updated:** 2026-08-13
 **Supersedes:** Build Plan v1 (which tracked spec v4 + the v4.1 §6.3 amendment only, and predates v4.2)
 
 ---
@@ -51,6 +51,27 @@ Build Plan v1 was written against spec v4 + the v4.1 label fix. Amendment **v4.2
 
 ---
 
+## Current position
+
+Status here is based on committed code and each block's **Done when** criterion,
+not on commit titles alone.
+
+| Block | Status | Evidence / remaining work |
+| --- | --- | --- |
+| 0.1 | **Complete** | Repository scaffold, package layout, requirements, secret template, decision log, and import smoke test are committed. |
+| 0.2 | **Complete** | Real OpenRouter model and endpoint snapshots are committed; field paths and pinned identifiers are documented. |
+| 0.3 | **Partial** | Source policy is recorded. LMArena access, the required AA API tier/cost, and source cadence notes remain open. |
+| 0.4 | **Complete** | Seeded generators, canonical task instances, emitted coding tests, initial deterministic graders, and acceptance tests are committed on the Block 0.4 branch. |
+| 0.5 | **Partial** | Three-model probe proved native reasoning tokens are readable. Automated A10 checks and deterministic grading remain. |
+| 0.6 | **Not started** | No 25–50 model Phase 0 measurement spreadsheet exists. |
+| 0.7 | **Not started** | No tuned thresholds, label review, or `config.yaml`. |
+| 0.8 | **Not started** | No calibration run, hardened sandbox, variance analysis, or measured `N`. |
+
+Phase 0 has not passed its stop-and-assess gate. Reasoning-token readability is
+confirmed; the remaining six exit questions are unresolved or incomplete.
+
+---
+
 ## Phase 0: Validate before building
 
 **Goal:** A spreadsheet of 25–50 real models with real OpenRouter prices, sourced capability, and hand-computed `$/task` **and `success_rate`** from a first real battery run — plus the tuned threshold values **and a measured repeat count `N`**. No pipeline yet. The point is to confirm the metric is meaningful *before* automating it.
@@ -63,23 +84,23 @@ Build Plan v1 was written against spec v4 + the v4.1 label fix. Amendment **v4.2
 
 Get the skeleton in place so every later step has somewhere to live. Target: an hour or two.
 
-- [ ] Create the repo: `github.com/danielwipert/chorus-ai-tokenticker`
-- [ ] Set up directory structure:
-  - [ ] `schemas/`
-  - [ ] `ingestion/`
-  - [ ] `battery/`
-  - [ ] `generator/` — the procedural task generator ⟳ *v4.2 · A8*
-  - [ ] `grading/` — the deterministic graders + sandbox ⟳ *v4.2 · A6*
-  - [ ] `derive/`
-  - [ ] `site/`
-  - [ ] `data/`
-  - [ ] `tests/`
-  - [ ] `docs/`
-- [ ] Write `requirements.txt`: `httpx`, `pydantic`, `pandas`, `jinja2`, `python-dotenv`, `pyyaml`, `pytest`
-- [ ] Create `.env` with `OPENROUTER_API_KEY`; add `.env` to `.gitignore`
-- [ ] Create `docs/DECISIONS.md` — an append-only log; every decision from here gets one line with a date
-- [ ] Write `tests/test_import.py` — imports the package and asserts it loads
-- [ ] Commit and push
+- [x] Create the repo: `github.com/danielwipert/toker.ticker`
+- [x] Set up directory structure:
+  - [x] `schemas/`
+  - [x] `ingestion/`
+  - [x] `battery/`
+  - [x] `generator/` — the procedural task generator ⟳ *v4.2 · A8*
+  - [x] `grading/` — the deterministic graders + sandbox ⟳ *v4.2 · A6*
+  - [x] `derive/`
+  - [x] `site/`
+  - [x] `data/`
+  - [x] `tests/`
+  - [x] `docs/`
+- [x] Write `requirements.txt`: `httpx`, `pydantic`, `pandas`, `jinja2`, `python-dotenv`, `pyyaml`, `pytest`
+- [x] Create `.env.example` with `OPENROUTER_API_KEY`; add local `.env` to `.gitignore`
+- [x] Create `docs/DECISIONS.md` — an append-only log; every decision from here gets one line with a date
+- [x] Write `tests/test_import.py` — imports the package and asserts it loads
+- [x] Commit and push
 
 **Done when:** `pytest tests/test_import.py` passes and the repo is pushed.
 
@@ -89,11 +110,11 @@ Get the skeleton in place so every later step has somewhere to live. Target: an 
 
 Before writing any ingestion logic, look at the actual data with your own eyes.
 
-- [ ] Write `ingestion/fetch_models.py` — a ~20 line script that GETs the OpenRouter models endpoint and writes the raw JSON to `data/raw/models_YYYY-MM-DD.json`
-- [ ] Run it. Print: how many models came back, and one full record pretty-printed
-- [ ] Read that one record field by field. Write down in `docs/DECISIONS.md` which fields map to: input price, output price, context length, and provider
-- [ ] Repeat for the endpoints/providers data for one open-weight model — confirm you can see per-host prices and quantization
-- [ ] Note whether a **pinned/versioned** model identifier is available distinct from any moving alias — you will need it for A12 ⟳ *v4.2 · A12*
+- [x] Write `ingestion/fetch_models.py` — a ~20 line script that GETs the OpenRouter models endpoint and writes the raw JSON to `data/raw/models_YYYY-MM-DD.json`
+- [x] Run it. Print: how many models came back, and one full record pretty-printed
+- [x] Read that one record field by field. Write down in `docs/DECISIONS.md` which fields map to: input price, output price, context length, and provider
+- [x] Repeat for the endpoints/providers data for one open-weight model — confirm you can see per-host prices and quantization
+- [x] Note whether a **pinned/versioned** model identifier is available distinct from any moving alias — you will need it for A12 ⟳ *v4.2 · A12*
 
 **Done when:** raw JSON is on disk, and you can name the exact field path for input price, output price, context, and quantization.
 
@@ -105,7 +126,7 @@ Before writing any ingestion logic, look at the actual data with your own eyes.
 
 The one decision v4 deliberately left open, and v4.2 confirms is **still open** — a hard Phase 0 gate. Close it before it blocks Phase 1.
 
-> **✅ RESOLVED 2026-07-22 — see `DECISIONS.md`. Status of the capability axes:**
+> **SOURCE POLICY RECORDED 2026-07-22; OPERATIONAL GATE PARTIAL — see `DECISIONS.md`. Status of the capability axes:**
 >
 > | Axis | Source | Status |
 > | --- | --- | --- |
@@ -125,7 +146,9 @@ The one decision v4 deliberately left open, and v4.2 confirms is **still open** 
 - [x] ~~Decision logged in `DECISIONS.md`~~
 - [ ] Write each source's refresh cadence + known weakness for the methodology page (AA: composition drifts across major index versions → compare only within a version)
 
-**Done when:** ~~`DECISIONS.md` names the primary capability source and its access method~~ ✅ — remaining: LMArena access path confirmed and AA API tier/cost confirmed.
+**Done when:** the source policy is recorded **and** the LMArena access path, AA
+API tier/cost, and refresh cadence are confirmed. The policy decision is complete;
+the block is not.
 
 ---
 
@@ -135,7 +158,7 @@ The one decision v4 deliberately left open, and v4.2 confirms is **still open** 
 
 **MVP categories are three, not five** (A7): **coding, extraction, reasoning.** Summarization (needs a judge panel) and long-context Q&A (100K-token cost driver) are deferred.
 
-- [ ] Write `generator/` — a seeded generator emitting, per category:
+- [x] Write `generator/` — a seeded generator emitting, per category:
 
   | Category | Generator emits | Ground truth from |
   | --- | --- | --- |
@@ -143,15 +166,21 @@ The one decision v4 deliberately left open, and v4.2 confirms is **still open** 
   | Extraction | Synthetic structured documents with planted field values | Generation parameters |
   | Reasoning | Multi-step problems with computed answers (constraint satisfaction, scheduling, arithmetic chains) | Solved by the generator |
 
-- [ ] Enforce the **task admission rule**: a task that cannot be graded deterministically does not enter a deterministic category. Verifiability is a constraint on authoring, not discovered afterward.
-- [ ] Hold instance **difficulty and token size approximately constant** across seeds via parameter bounds — randomize content, not scale (a 20-line vs. 200-line solution contaminates the variance measurement)
-- [ ] Make it **seeded and byte-for-byte reproducible**: same seed → same instances
-- [ ] Set `task_suite_version: v0` and record the generator version alongside it
-- [ ] Confirm every generated prompt is answerable without tools or web access
+- [x] Enforce the **task admission rule**: a task that cannot be graded deterministically does not enter a deterministic category. Verifiability is a constraint on authoring, not discovered afterward.
+- [x] Hold instance **difficulty and token size approximately constant** across seeds via parameter bounds — randomize content, not scale (a 20-line vs. 200-line solution contaminates the variance measurement)
+- [x] Make it **seeded and byte-for-byte reproducible**: same seed → same instances
+- [x] Set `task_suite_version: v0` and record the generator version alongside it
+- [x] Confirm every generated prompt is answerable without tools or web access
 
 > **No LLM in the MVP grading path** (A6). With summarization deferred, all three MVP graders are deterministic — unit-test exit code, exact match, verifiable final answer. Every published number is measured or computed by Python. The grader that *executes* model code is built and hardened in the calibration study (Block 0.8 → promoted in Block 1.4b); this block only needs the generator plus the non-executing graders (extraction exact-match, reasoning answer-match) to start.
 
 **Done when:** running the generator twice with one seed produces identical instances across all three categories; the reference solution for each coding instance passes its own emitted unit tests; and five different seeds produce instances whose reference solutions fall in a narrow line-count band.
+
+**Completed 2026-08-13.** Thirteen standard-library acceptance tests cover
+byte-for-byte reproducibility, category/version contracts, coding-reference
+self-tests, size bounds, offline-only admission, and deterministic extraction and
+reasoning grading. The coding grader that executes untrusted model output remains
+correctly deferred to Block 0.8.
 
 ---
 
@@ -159,17 +188,17 @@ The one decision v4 deliberately left open, and v4.2 confirms is **still open** 
 
 The riskiest technical assumption in the whole spec is that you can read real token consumption back out of OpenRouter. Prove it on three models before building anything around it.
 
-- [ ] Write `battery/run_one.py` — takes a model id and a prompt, calls OpenRouter chat completions, and returns the response plus the generation id
-- [ ] Extend it: after the call, fetch the generation record by id and print prompt tokens, completion tokens, reasoning tokens, and total cost
-- [ ] Add a short wait/retry before fetching the generation record (it may not be immediately available)
+- [x] Write `battery/run_one.py` — takes a model id and a prompt, calls OpenRouter chat completions, and returns the response plus the generation id
+- [x] Extend it: after the call, fetch the generation record by id and print prompt tokens, completion tokens, reasoning tokens, and total cost
+- [x] Add a short wait/retry before fetching the generation record (it may not be immediately available)
 - [ ] **Token accounting checks (A10)** ⟳ *v4.2 · A10*:
-  - [ ] Take token counts from the **provider-reported usage** in the API response — never a local tokenizer for the count
+  - [x] Take token counts from the **provider-reported usage** in the API response — never a local tokenizer for the count
   - [ ] Recompute cost as `tokens × published price`; **never** trust or display a provider-supplied cost field
   - [ ] Bound check: reported output tokens must not fall below a local tokenizer count of the visible text — a violation **flags the row**, it does not silently pass
-- [ ] Run it against three models: one free, one cheap open-weight, one reasoning model
-- [ ] Confirm the reasoning model reports a non-zero reasoning-token count
+- [x] Run it against three models: one free, one cheap open-weight, one reasoning model
+- [x] Confirm the reasoning model reports a non-zero reasoning-token count
 - [ ] **Grade each response** with the Block 0.4 deterministic grader and record pass/fail ⟳ *v4.2 · A6*
-- [ ] Record the results by hand in a scratch file
+- [x] Record the three-model results by hand in `docs/DECISIONS.md`
 
 **Done when:** you have real measured token counts, recomputed costs, **and a pass/fail** for 3 models on 1 task, and the reasoning model's reasoning tokens are visibly non-zero.
 
@@ -236,7 +265,7 @@ The spec deliberately left these to be set once real numbers exist.
 Do not start Phase 1 until you can answer yes to all of these:
 
 - [ ] Does `$/task` separate models in a way per-token price does not?
-- [ ] Are reasoning tokens reliably measurable?
+- [x] Are reasoning tokens reliably measurable?
 - [ ] Is the capability source settled and license-clean (or explicitly held data-only)?
 - [ ] Do the labels read as fair on real data?
 - [ ] Does the deterministic grader classify pass/fail correctly, and does the sandbox contain hostile code? ⟳ *v4.2 · A6*

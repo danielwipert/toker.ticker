@@ -1,0 +1,1 @@
+"""TokenTicker test suite."""
