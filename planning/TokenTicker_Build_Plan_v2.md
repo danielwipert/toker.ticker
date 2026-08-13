@@ -1,7 +1,7 @@
 # TokenTicker Build Plan
 
 **Companion to:** `TokenTicker_Product_Spec_v4` **+ `TokenTicker_Spec_Amendment_v4_2`**
-**Status:** Phase 0 — validation in progress; next substantive work is completing 0.5
+**Status:** Phase 0 — validation in progress; next substantive work is closing 0.3, then 0.6
 **Last updated:** 2026-08-13
 **Supersedes:** Build Plan v1 (which tracked spec v4 + the v4.1 §6.3 amendment only, and predates v4.2)
 
@@ -61,8 +61,8 @@ not on commit titles alone.
 | 0.1 | **Complete** | Repository scaffold, package layout, requirements, secret template, decision log, and import smoke test are committed. |
 | 0.2 | **Complete** | Real OpenRouter model and endpoint snapshots are committed; field paths and pinned identifiers are documented. |
 | 0.3 | **Partial** | Source policy is recorded. LMArena access, the required AA API tier/cost, and source cadence notes remain open. |
-| 0.4 | **Complete** | Seeded generators, canonical task instances, emitted coding tests, initial deterministic graders, and acceptance tests are committed on the Block 0.4 branch. |
-| 0.5 | **Partial** | Three-model probe proved native reasoning tokens are readable. Automated A10 checks and deterministic grading remain. |
+| 0.4 | **Complete** | Seeded generators, canonical task instances, emitted coding tests, initial deterministic graders, and acceptance tests are merged. |
+| 0.5 | **Complete** | Three live models passed deterministic grading and independent accounting with no flags; structured evidence is committed. |
 | 0.6 | **Not started** | No 25–50 model Phase 0 measurement spreadsheet exists. |
 | 0.7 | **Not started** | No tuned thresholds, label review, or `config.yaml`. |
 | 0.8 | **Not started** | No calibration run, hardened sandbox, variance analysis, or measured `N`. |
@@ -197,22 +197,22 @@ The riskiest technical assumption in the whole spec is that you can read real to
   - [x] Bound check: reported output tokens must not fall below a local tokenizer count of the visible text — a violation **flags the row**, it does not silently pass
 - [x] Run it against three models: one free, one cheap open-weight, one reasoning model
 - [x] Confirm the reasoning model reports a non-zero reasoning-token count
-- [ ] **Grade each response** with the Block 0.4 deterministic grader and record pass/fail ⟳ *v4.2 · A6*
+- [x] **Grade each response** with the Block 0.4 deterministic grader and record pass/fail ⟳ *v4.2 · A6*
 - [x] Record the three-model results by hand in `docs/DECISIONS.md`
 
 **Done when:** you have real measured token counts, recomputed costs, **and a pass/fail** for 3 models on 1 task, and the reasoning model's reasoning tokens are visibly non-zero.
 
 > **If reasoning tokens come back empty or null:** stop and assess. That field is the justification for the whole hero metric. Log what you found in `DECISIONS.md` before proceeding — it may change what `$/task` can honestly claim.
 
-**Implementation complete 2026-08-13; live acceptance pending.** The probe now
-uses one seeded v0 reasoning task for all three models, fetches current published
-prices before inference, prefers provider-native generation counts with inline
-usage as a fallback, independently recomputes cost, flags token-bound violations,
-and records the deterministic grade in structured JSON. Ten Block 0.5 tests cover
-the recorded July cost exactly, reasoning-token non-additivity, cache pricing,
-both provider-usage paths, cost-field exclusion, accounting flags, and pass/fail
-grading. The current workspace has no OpenRouter credential, so the new
-three-model results have not been fabricated or marked complete.
+**Completed 2026-08-13.** GitHub Actions run `31741441840` executed seed 5001 on
+the three-model roster. All three answers passed deterministic grading; all three
+accounting checks passed with no flags. Provider-native reasoning tokens were 36,
+389, and 0 respectively. Recomputed costs were $0, $0.00005340, and $0.00000910.
+The exact structured result is committed at
+`data/probes/block_0_5_2026-08-13.json`. Ten Block 0.5 tests cover the recorded
+July cost exactly, reasoning-token non-additivity, cache pricing, both
+provider-usage paths, cost-field exclusion, accounting flags, and pass/fail
+grading.
 
 ---
 

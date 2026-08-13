@@ -1,0 +1,114 @@
+{
+  "task": {
+    "task_suite_version": "v0",
+    "generator_version": "0.1.0",
+    "category": "reasoning",
+    "template_id": "arithmetic-v0",
+    "instance_id": "reasoning-fca7c12de9722713",
+    "seed": 5001,
+    "prompt": "A warehouse opens with 98 units. Across four events its inventory changes by +26, -10, +32, and -19 units, in that order. What is the final inventory?\n\nReturn exactly one JSON object with the single key `answer`; do not add commentary.\nThe task is self-contained: do not use tools, files, or network access.",
+    "ground_truth": {
+      "expected": 127
+    },
+    "metadata": {
+      "requires_tools": false,
+      "requires_web": false,
+      "event_count": 4
+    }
+  },
+  "results": [
+    {
+      "requested_model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "resolved_model": "nvidia/nemotron-3-super-120b-a12b-20230311:free",
+      "generation_id": "gen-1786653901-3jm7A7WJnLVRiOAfG1o0",
+      "task_instance_id": "reasoning-fca7c12de9722713",
+      "task_suite_version": "v0",
+      "category": "reasoning",
+      "answer": "{\"answer\":127}",
+      "usage": {
+        "prompt": 96,
+        "completion": 76,
+        "reasoning": 36,
+        "cached_prompt": 0
+      },
+      "prices": {
+        "prompt": "0",
+        "completion": "0",
+        "cache_read": null
+      },
+      "accounting": {
+        "recomputed_cost": "0",
+        "visible_output_tokens": 5,
+        "flags": [],
+        "passed": true
+      },
+      "grade": {
+        "outcome": "pass",
+        "detail": "",
+        "passed": true
+      }
+    },
+    {
+      "requested_model": "poolside/laguna-xs-2.1",
+      "resolved_model": "poolside/laguna-xs-2.1-20260625",
+      "generation_id": "gen-1786653913-V0UHmWL4nZjKNxV9z1fA",
+      "task_instance_id": "reasoning-fca7c12de9722713",
+      "task_suite_version": "v0",
+      "category": "reasoning",
+      "answer": "{\"answer\": 127}",
+      "usage": {
+        "prompt": 94,
+        "completion": 398,
+        "reasoning": 389,
+        "cached_prompt": 0
+      },
+      "prices": {
+        "prompt": "6E-8",
+        "completion": "1.2E-7",
+        "cache_read": "3E-8"
+      },
+      "accounting": {
+        "recomputed_cost": "0.00005340",
+        "visible_output_tokens": 6,
+        "flags": [],
+        "passed": true
+      },
+      "grade": {
+        "outcome": "pass",
+        "detail": "",
+        "passed": true
+      }
+    },
+    {
+      "requested_model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "resolved_model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "generation_id": "gen-1786653927-LG71M43zhV3XkxP8oQLs",
+      "task_instance_id": "reasoning-fca7c12de9722713",
+      "task_suite_version": "v0",
+      "category": "reasoning",
+      "answer": "{\n  \"answer\": 127\n}",
+      "usage": {
+        "prompt": 86,
+        "completion": 11,
+        "reasoning": 0,
+        "cached_prompt": 0
+      },
+      "prices": {
+        "prompt": "7E-8",
+        "completion": "2.8E-7",
+        "cache_read": null
+      },
+      "accounting": {
+        "recomputed_cost": "0.00000910",
+        "visible_output_tokens": 9,
+        "flags": [],
+        "passed": true
+      },
+      "grade": {
+        "outcome": "pass",
+        "detail": "",
+        "passed": true
+      }
+    }
+  ]
+}

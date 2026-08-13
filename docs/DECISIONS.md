@@ -207,3 +207,26 @@ Newest at the bottom.
   OpenRouter-enabled environment, review all accounting flags and grades, then
   append the three measured rows here. Until that evidence exists, Block 0.5
   remains partial and Phase 0 remains open.
+
+- **2026-08-13** — **Block 0.5 complete — live acceptance passed.** GitHub
+  Actions run `31741441840` executed generated reasoning task
+  `reasoning-fca7c12de9722713` (seed 5001, expected answer 127) against the
+  original three-model roster.
+
+  | Requested model | Prompt | Completion | Reasoning | Recomputed cost | Accounting | Grade |
+  | --- | ---: | ---: | ---: | ---: | --- | --- |
+  | `nvidia/nemotron-3-super-120b-a12b:free` | 96 | 76 | 36 | $0 | pass, no flags | pass |
+  | `poolside/laguna-xs-2.1` | 94 | 398 | 389 | $0.00005340 | pass, no flags | pass |
+  | `qwen/qwen3-coder-30b-a3b-instruct` | 86 | 11 | 0 | $0.00000910 | pass, no flags | pass |
+
+  The two reasoning-capable models returned nonzero native reasoning counts; the
+  non-reasoning model returned zero. All visible-output lower bounds passed. All
+  three models returned the exact computed answer, despite harmless JSON
+  whitespace differences. The structured evidence is preserved at
+  `data/probes/block_0_5_2026-08-13.json` rather than relying on the expiring
+  workflow artifact.
+
+  **Conclusion:** the full Block 0.5 **Done when** criterion is met. Provider-native
+  reasoning consumption is measurable, independently priced, bound-checked, and
+  deterministically gradable across the three-model probe. Phase 0 remains open
+  for Blocks 0.3, 0.6, 0.7, and 0.8.
