@@ -230,3 +230,41 @@ Newest at the bottom.
   reasoning consumption is measurable, independently priced, bound-checked, and
   deterministically gradable across the three-model probe. Phase 0 remains open
   for Blocks 0.3, 0.6, 0.7, and 0.8.
+
+- **2026-08-24** — **Model review design note committed (proposal, not yet a
+  decision).** `planning/TokenTicker_Model_Review_Design_v1.md` sets out what a
+  deep per-model review would be: a *teardown* — episodic, one pinned snapshot at
+  a time — sitting beside the daily tape, sharing one evidence store.
+
+  Eleven proposed dimensions, all deterministic and all on the owned side of the
+  A4 capability line (cost distribution, answer density, determinism, failure
+  fingerprint, retry elasticity, capability cliff, restatement robustness,
+  held-out gap, serving variance, latency shape, operational envelope). Six of
+  them cost **zero** extra inference — they are re-analysis of calls the battery
+  already pays for.
+
+  **The catch, and the reason this is logged now rather than at Phase 3:** those
+  six are only recoverable if the per-call record survives. Build Plan Block 1.4
+  currently persists aggregated `TaskCost` rows. Four cheap-now,
+  unrecoverable-later items follow:
+
+  1. Persist a per-call `RunRecord`; derive `TaskCost` from it (Block 1.4).
+  2. Stream in the runner; record `finish_reason` and time to first *visible*
+     token (Block 1.4).
+  3. Emit `difficulty` and `perturbation_group` in generator task metadata, held
+     constant at MVP — **before Block 0.6**, because these fields enter the task
+     identity hash and adding them later invalidates every instance id the Phase 0
+     spreadsheet freezes. Implies a small Block 0.4b and `generator_version`
+     `0.2.0`.
+  4. Record the served `provider_name` and `quantization` on every call (Block
+     1.4) — also strengthens A12 drift detection on its own merits.
+
+  Supporting evidence already in hand: the committed Block 0.5 probe shows three
+  models returning the identical correct answer (`127`) at answer densities of
+  82%, 6.6%, and 1.5% of billed output, for a 5.9× cost spread. On a pass/fail
+  leaderboard those three rows are indistinguishable. That gap is the argument for
+  the review layer.
+
+  **No phase gate is moved by this entry.** Phase 0 remains open; the review layer
+  remains Phase 3 work. Only item 3 carries a near-term deadline. Items 1–4 await
+  sign-off before any block text changes.

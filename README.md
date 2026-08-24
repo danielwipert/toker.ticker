@@ -47,3 +47,8 @@ pytest
 
 Phase 1 must not begin until the Phase 0 stop-and-assess gate passes. See
 `planning/TokenTicker_Build_Plan_v2.md` for the evidence-backed block status.
+
+**In design (not scheduled):** the model review layer — a per-model *teardown*
+beside the daily tape. See `planning/TokenTicker_Model_Review_Design_v1.md`. Most
+of it is Phase 3, but four data-retention decisions in it are cheap now and
+unrecoverable later; one has a deadline before Block 0.6.
